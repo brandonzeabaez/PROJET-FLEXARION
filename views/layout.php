@@ -88,6 +88,7 @@ ob_start();
         <li><a href="https://www.tiktok.com/@flexarion__studio" target="_blank" rel="noopener noreferrer" aria-label="TikTok (nouvel onglet)"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
         <li><a href="https://www.youtube.com/@MysticalKnight-l9w" target="_blank" rel="noopener noreferrer" aria-label="YouTube (nouvel onglet)"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
         <li><a href="https://www.instagram.com/flexarion_studio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (nouvel onglet)"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+        <li><a href="https://www.twitch.tv/flexarion_studio/about" target="_blank" rel="noopener noreferrer" aria-label="Twitch (nouvel onglet)"><svg class="icon" aria-hidden="true"><use href="#i-twitch"/></svg></a></li>
       </ul>
     </div>
   </footer>
@@ -142,6 +143,7 @@ $schema = [
         'https://www.tiktok.com/@flexarion__studio',
         'https://www.youtube.com/@MysticalKnight-l9w',
         'https://www.instagram.com/flexarion_studio/',
+        'https://www.twitch.tv/flexarion_studio/about',
     ],
     'address' => [
         '@type' => 'PostalAddress',
