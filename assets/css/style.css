@@ -907,6 +907,9 @@ main:focus { outline: none; }
   border-radius: var(--radius);
   padding: 1.5rem;
 }
+.announcement + .announcement {
+  margin-top: 2.5rem;
+}
 @media (min-width: 768px) {
   .announcement { padding: 2.25rem; }
 }

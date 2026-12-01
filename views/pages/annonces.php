@@ -109,9 +109,46 @@
           </div>
         </article>
 
+        <article class="announcement box-glow-dark-red reveal" aria-labelledby="annonce-japan-expo">
+          <div class="announcement__content">
+            <div class="devlog__meta">
+              <span class="text-crimson"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Juillet</span>
+              <span class="sep" aria-hidden="true">|</span>
+              <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg>Paris-Nord Villepinte</span>
+            </div>
+
+            <h2 id="annonce-japan-expo" class="announcement__title">
+              Japan Expo – Paris-Nord Villepinte (Juillet) : le rendez-vous incontournable de la culture pop et du jeu vidéo.
+            </h2>
+
+            <p class="announcement__lead">
+              Le studio <strong>Flexarion</strong> prépare également sa venue à la prochaine édition de <strong>Japan Expo</strong> pour présenter son <strong>RPG</strong> de <strong>magie</strong> et de dark fantasy : <strong>Mystical Knight</strong> !
+            </p>
+
+            <p>
+              Une nouvelle occasion de retrouver l'équipe sur place, d'essayer le jeu en coopération de <strong>1 à 4 joueurs</strong> et de découvrir les dernières avancées du développement.
+            </p>
+
+            <ul class="announcement__highlights">
+              <li><strong>Bornes de démonstration :</strong> testez les combats souls-like, les sortilèges et les affrontements contre les boss sur notre stand.</li>
+              <li><strong>Échanges avec le studio :</strong> venez discuter avec les créateurs de Flexarion autour de l'univers, du game design et du modding communautaire.</li>
+              <li><strong>Flyers &amp; goodies sur le stand :</strong> distribution du flyer officiel et présentation de notre merchandising (t-shirts et casquettes Flexarion).</li>
+            </ul>
+
+            <div class="announcement__actions">
+              <a class="btn btn--crimson" href="/jeu">
+                <svg class="icon" aria-hidden="true"><use href="#i-gamepad-2"/></svg> Découvrir Mystical Knight
+              </a>
+              <a class="btn btn--ghost" href="/wordle">
+                <svg class="icon" aria-hidden="true"><use href="#i-puzzle"/></svg> Jouer au Wordle RPG
+              </a>
+            </div>
+          </div>
+        </article>
+
         <aside class="cta-band reveal" aria-labelledby="pgw-contact-title">
           <div>
-            <h2 id="pgw-contact-title">Presse, créateurs de contenu ou partenaires à la PGW ?</h2>
+            <h2 id="pgw-contact-title">Presse, créateurs de contenu ou partenaires en convention ?</h2>
             <p>Contactez-nous à l'avance pour organiser une rencontre ou une session de test sur notre stand.</p>
           </div>
           <a class="btn btn--crimson" href="/contact?sujet=general">

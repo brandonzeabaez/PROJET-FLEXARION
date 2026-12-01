@@ -130,8 +130,8 @@ $router->get('/annonces', static function (): void {
     render_page('annonces', [
         'route' => 'annonces',
         'canonicalPath' => '/annonces',
-        'title' => 'Annonces Flexarion | RPG & Magie à la Paris Games Week',
-        'description' => 'Flexarion présente son RPG de magie Mystical Knight à la Paris Games Week (PGW) à Paris : démo jouable sur stand, flyer officiel et merchandising.',
+        'title' => 'Annonces Flexarion | Paris Games Week & Japan Expo — RPG & Magie',
+        'description' => 'Flexarion présente son RPG de magie Mystical Knight à la Paris Games Week (PGW) et à Japan Expo : démo jouable sur stand, flyer officiel et merchandising.',
     ]);
 });
 
