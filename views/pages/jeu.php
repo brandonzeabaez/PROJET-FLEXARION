@@ -2,7 +2,7 @@
       <div class="container container--md">
         <header class="section-head">
           <h1 id="game-title" class="game-title">MYSTICAL KNIGHT</h1>
-          <p class="game-tagline glow-dark-red">Souls-Like Science-Fiction &amp; Dark Fantasy · 1 à 4 joueurs · Gratuit</p>
+          <p class="game-tagline glow-dark-red">RPG Souls-Like de Magie, Science-Fiction &amp; Dark Fantasy · 1 à 4 joueurs · Gratuit</p>
         </header>
 
         <!-- Bande-annonce : renseigner data-youtube-id="ID" ou data-video-src="/assets/video/trailer.mp4" -->

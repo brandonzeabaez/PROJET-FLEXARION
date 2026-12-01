@@ -83,8 +83,8 @@ $router->get('/', static function (): void {
     render_page('accueil', [
         'route' => 'accueil',
         'canonicalPath' => '/',
-        'title' => 'Flexarion | Studio indépendant de jeux RPG Dark Fantasy',
-        'description' => "Flexarion, studio indépendant de jeux vidéo RPG dark fantasy à Aix-en-Provence : chevalier, monstres, magie et brume.",
+        'title' => 'Flexarion | Studio indépendant de RPG et jeux de magie Dark Fantasy',
+        'description' => "Flexarion, studio indépendant de jeux vidéo RPG dark fantasy et de magie à Aix-en-Provence : découvrez Mystical Knight.",
     ]);
 });
 
@@ -92,8 +92,8 @@ $router->get('/studio', static function (): void {
     render_page('studio', [
         'route' => 'studio',
         'canonicalPath' => '/studio',
-        'title' => 'Le Studio | Flexarion — Thomas Serra & Brandon Zea Baez',
-        'description' => "Découvrez Flexarion, studio indépendant fondé par Thomas Serra et Brandon Zea Baez, créateurs du souls-like dark fantasy & science-fiction Mystical Knight.",
+        'title' => 'Le Studio Flexarion | Créateurs de RPG & Magie — Thomas Serra & Brandon Zea Baez',
+        'description' => "Découvrez le studio Flexarion, fondé par Thomas Serra et Brandon Zea Baez : un studio indépendant dédié aux RPG dark fantasy et à la magie avec Mystical Knight.",
     ]);
 });
 
@@ -101,8 +101,8 @@ $router->get('/jeu', static function (): void {
     render_page('jeu', [
         'route' => 'jeu',
         'canonicalPath' => '/jeu',
-        'title' => 'Mystical Knight | Jeu Souls-Like Dark Fantasy & Sci-Fi — Flexarion',
-        'description' => 'Mystical Knight : souls-like gratuit de science-fiction dark fantasy jouable de 1 à 4 joueurs en multijoueur, avec extensions DLC (skins, animations, emotes, lore) et mods communautaires.',
+        'title' => 'Mystical Knight | RPG de Magie Dark Fantasy & Sci-Fi — Flexarion',
+        'description' => 'Mystical Knight par Flexarion : un RPG souls-like gratuit mêlant magie ancienne, science-fiction et dark fantasy, jouable de 1 à 4 joueurs en multijoueur.',
     ]);
 });
 
@@ -110,8 +110,8 @@ $router->get('/devlogs', static function (): void {
     render_page('devlogs', [
         'route' => 'devlogs',
         'canonicalPath' => '/devlogs',
-        'title' => 'Devlogs | Journal de développement | Flexarion',
-        'description' => 'Suivez le développement de Mystical Knight par Flexarion : coulisses, système de combat souls-like, multijoueur, direction artistique et lore.',
+        'title' => 'Devlogs Flexarion | Journal de développement RPG & Magie',
+        'description' => 'Suivez le développement du RPG de magie Mystical Knight par Flexarion : combat souls-like, sortilèges, multijoueur, direction artistique et lore.',
     ]);
 });
 
@@ -119,8 +119,8 @@ $router->get('/annonces', static function (): void {
     render_page('annonces', [
         'route' => 'annonces',
         'canonicalPath' => '/annonces',
-        'title' => 'Annonces & Événements | Paris Games Week — Flexarion',
-        'description' => 'Flexarion sera présent à la Paris Games Week (PGW) à Paris en octobre/novembre : venez essayer Mystical Knight sur notre stand et découvrez notre flyer officiel.',
+        'title' => 'Annonces Flexarion | RPG & Magie à la Paris Games Week',
+        'description' => 'Flexarion présente son RPG de magie Mystical Knight à la Paris Games Week (PGW) à Paris : démo jouable sur stand, flyer officiel et merchandising.',
     ]);
 });
 

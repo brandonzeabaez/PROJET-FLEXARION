@@ -5,7 +5,7 @@
           <div class="divider" aria-hidden="true"></div>
           <p class="lead">
             Flexarion est un studio indépendant fondé par <strong>Thomas Serra</strong> et <strong>Brandon Zea Baez</strong>.
-            Nous développons <strong>Mystical Knight</strong>, un souls-like mêlant science-fiction et dark fantasy, pensé pour l'aventure multijoueur et ouvert à sa communauté.
+            Nous développons <strong>Mystical Knight</strong>, un <strong>RPG</strong> souls-like mêlant <strong>magie</strong>, science-fiction et dark fantasy, pensé pour l'aventure multijoueur et ouvert à sa communauté.
           </p>
         </header>
 
