@@ -6,7 +6,7 @@
         </header>
 
         <!-- Bande-annonce : renseigner data-youtube-id="ID" ou data-video-src="/assets/video/trailer.mp4" -->
-        <div class="trailer box-glow-red" data-trailer data-youtube-id="" data-video-src="" data-video-title="Bande-annonce de Mystical Knight">
+        <div class="trailer box-glow-red" data-trailer data-youtube-id="dVI7moNtS1Y" data-video-src="" data-video-title="Bande-annonce de Mystical Knight">
           <button class="trailer__btn" type="button" aria-label="Lire la bande-annonce de Mystical Knight">
             <img src="/assets/img/trailer-cover.svg" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
             <span class="trailer__play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
