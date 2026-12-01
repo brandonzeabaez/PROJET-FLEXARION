@@ -18,6 +18,27 @@
       </div>
     </section>
 
+    <!-- Annonce : Wordle RPG -->
+    <section class="wordle-promo" aria-labelledby="wordle-promo-title">
+      <div class="container">
+        <div class="wordle-promo__card box-glow-red reveal">
+          <div class="wordle-promo__tiles" aria-hidden="true">
+            <span class="wtile wtile--correct">M</span><span class="wtile wtile--present">A</span><span class="wtile wtile--absent">G</span><span class="wtile wtile--correct">I</span><span class="wtile wtile--present">E</span>
+          </div>
+          <div class="wordle-promo__body">
+            <p class="wordle-promo__badge"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"/></svg> Nouveau mini-jeu</p>
+            <h2 id="wordle-promo-title" class="wordle-promo__title">Le <span class="text-crimson">Wordle RPG</span> de Flexarion est arrivé&nbsp;!</h2>
+            <p>Chaque jour, devinez en 6 essais un mot de 5 lettres tiré de l'univers du RPG, de la magie et de la dark fantasy. Un Wordle 100&nbsp;% français, gratuit, avec parties libres illimitées et résultats à partager avec votre guilde.</p>
+            <div class="wordle-promo__actions">
+              <a class="btn btn--crimson btn--lg" href="/wordle">
+                <svg class="icon" aria-hidden="true"><use href="#i-gamepad-2"/></svg> Jouer au Wordle RPG
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- En direct de Flexarion -->
     <section class="feed" aria-labelledby="feed-title">
       <div class="container">

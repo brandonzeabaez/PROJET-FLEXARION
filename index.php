@@ -33,6 +33,7 @@ function render_page(string $view, array $data = []): void
     $origin = current_origin();
     $canonicalUrl = $origin . ($data['canonicalPath'] ?? '/');
     $robotsMeta = $data['robots'] ?? 'index, follow';
+    $pageKeywords = $data['keywords'] ?? 'Flexarion, RPG, Magie, RPG dark fantasy, jeu de magie, studio indépendant, Mystical Knight, souls-like, Wordle RPG';
 
     extract($data, EXTR_SKIP);
 
@@ -106,6 +107,16 @@ $router->get('/jeu', static function (): void {
     ]);
 });
 
+$router->get('/wordle', static function (): void {
+    render_page('wordle', [
+        'route' => 'wordle',
+        'canonicalPath' => '/wordle',
+        'title' => 'Wordle RPG en français | Le Wordle de magie — Flexarion',
+        'description' => 'Jouez au Wordle RPG de Flexarion : devinez chaque jour un mot de 5 lettres sur la magie, le RPG et la dark fantasy. Wordle français gratuit, mot du jour et parties libres.',
+        'keywords' => 'Wordle, Wordle RPG, Wordle français, Wordle magie, Wordle fantasy, mot du jour, jeu de mots, Flexarion, RPG, Magie',
+    ]);
+});
+
 $router->get('/devlogs', static function (): void {
     render_page('devlogs', [
         'route' => 'devlogs',
@@ -156,6 +167,7 @@ $router->get('/sitemap.xml', static function (): void {
     $urls = [
         ['loc' => '/',         'priority' => '1.0', 'changefreq' => 'weekly'],
         ['loc' => '/jeu',      'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => '/wordle',   'priority' => '0.8', 'changefreq' => 'daily'],
         ['loc' => '/annonces', 'priority' => '0.8', 'changefreq' => 'weekly'],
         ['loc' => '/devlogs',  'priority' => '0.8', 'changefreq' => 'weekly'],
         ['loc' => '/studio',   'priority' => '0.7', 'changefreq' => 'monthly'],

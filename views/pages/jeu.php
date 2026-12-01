@@ -32,5 +32,15 @@
             <p>Explorez un univers de science-fiction orientée dark fantasy et enrichissez l'expérience : les mods et contenus créés par la communauté peuvent être intégrés au jeu.</p>
           </li>
         </ul>
+
+        <aside class="cta-band reveal" aria-labelledby="jeu-wordle-title">
+          <div>
+            <h2 id="jeu-wordle-title"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"/></svg> Nouveau : le Wordle RPG de Flexarion</h2>
+            <p>En attendant la sortie de Mystical Knight, testez vos connaissances en magie et en RPG avec notre Wordle français : un mot mystère de 5 lettres chaque jour.</p>
+          </div>
+          <a class="btn btn--crimson" href="/wordle">
+            Jouer au Wordle <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </aside>
       </div>
     </section>

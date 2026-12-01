@@ -55,6 +55,8 @@
   --header-h: 4rem;
   --radius: 0.375rem;
   --container: 80rem;
+  --obsidian: #0a0202;
+  --transition: 0.25s ease;
 }
 @media (min-width: 768px) {
   :root { --header-h: 5rem; }
@@ -1266,6 +1268,284 @@ main:focus { outline: none; }
 .to-top:hover { background: var(--crimson); color: var(--white); }
 
 /* =========================================================
+   WORDLE RPG
+   ========================================================= */
+.wtile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 2px solid #3a2020;
+  border-radius: 4px;
+  background: rgba(10, 2, 2, 0.85);
+  color: var(--white);
+  font-family: var(--font-medieval);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1;
+  text-transform: uppercase;
+  user-select: none;
+}
+.wtile.is-filled { border-color: #8b5a5a; box-shadow: 0 0 10px rgba(220, 20, 60, 0.2); }
+.wtile--correct {
+  background: linear-gradient(160deg, #e8243f, #8b0000);
+  border-color: #ff3d5e;
+  color: var(--white);
+  box-shadow: 0 0 18px rgba(220, 20, 60, 0.55), inset 0 0 8px rgba(255, 255, 255, 0.15);
+}
+.wtile--present {
+  background: linear-gradient(160deg, #f0c03a, #a87a05);
+  border-color: #f5c84b;
+  color: #140a00;
+  box-shadow: 0 0 14px rgba(240, 192, 58, 0.4);
+}
+.wtile--absent {
+  background: #1a1414;
+  border-color: #2b2424;
+  color: #7d828b;
+}
+.wordle-gold { color: #f0c03a; }
+
+@keyframes wtile-in {
+  from { opacity: 0; transform: rotateX(90deg) translateY(-12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wtile-glow {
+  0%, 100% { box-shadow: 0 0 12px rgba(220, 20, 60, 0.45); }
+  50% { box-shadow: 0 0 28px rgba(220, 20, 60, 0.95); }
+}
+@keyframes wtile-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* --- En-tête de la page Wordle --- */
+.wordle-hero { text-align: center; margin-bottom: 2.5rem; }
+.wordle-hero__kicker {
+  color: var(--crimson-text);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.wordle-hero__title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  margin: 1rem 0 0.5rem;
+  perspective: 800px;
+}
+.wordle-hero__word { display: inline-flex; gap: 0.35rem; }
+.wordle-hero__title .wtile {
+  width: clamp(2.5rem, 11vw, 4rem);
+  height: clamp(2.5rem, 11vw, 4rem);
+  font-size: clamp(1.4rem, 5.5vw, 2.4rem);
+  animation: wtile-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.wordle-hero__title .wtile--correct {
+  animation: wtile-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both, wtile-glow 2.8s ease-in-out 1.2s infinite;
+}
+.wordle-hero__word .wtile:nth-child(2) { animation-delay: 0.08s; }
+.wordle-hero__word .wtile:nth-child(3) { animation-delay: 0.16s; }
+.wordle-hero__word .wtile:nth-child(4) { animation-delay: 0.24s; }
+.wordle-hero__word .wtile:nth-child(5) { animation-delay: 0.32s; }
+.wordle-hero__word .wtile:nth-child(6) { animation-delay: 0.4s; }
+.wordle-hero__word + .wordle-hero__word .wtile:nth-child(1) { animation-delay: 0.55s, 1.2s; }
+.wordle-hero__word + .wordle-hero__word .wtile:nth-child(2) { animation-delay: 0.63s, 1.4s; }
+.wordle-hero__word + .wordle-hero__word .wtile:nth-child(3) { animation-delay: 0.71s, 1.6s; }
+.wordle-hero .lead { margin-top: 1rem; }
+
+/* --- Plateau de jeu --- */
+.wordle {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+  background: radial-gradient(circle at 50% 0%, rgba(139, 0, 0, 0.28), transparent 65%), var(--forge-dark);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--radius);
+}
+@media (min-width: 640px) { .wordle { padding: 2rem; } }
+.wordle__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.wordle__toolbar-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.wordle__toolbar-actions [hidden] { display: none; }
+.wordle__mode {
+  font-family: var(--font-medieval);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--crimson-text);
+  letter-spacing: 0.05em;
+}
+.wordle__board {
+  display: grid;
+  gap: 0.4rem;
+  justify-content: center;
+  perspective: 900px;
+}
+.wordle__row { display: grid; grid-template-columns: repeat(5, auto); gap: 0.4rem; }
+.wordle__tile {
+  width: clamp(2.9rem, 14vw, 3.6rem);
+  height: clamp(2.9rem, 14vw, 3.6rem);
+  font-size: clamp(1.5rem, 6.5vw, 2rem);
+}
+.wordle__message {
+  min-height: 1.6em;
+  margin: 1.25rem 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--white);
+}
+.wordle__keyboard { display: grid; gap: 0.4rem; }
+.wordle__keys { display: flex; justify-content: center; gap: 0.3rem; }
+.wordle__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  max-width: 2.8rem;
+  min-height: 3.4rem;
+  padding: 0;
+  border: 1px solid #3a2020;
+  border-radius: 4px;
+  background: #261717;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.05rem;
+  transition: background-color 0.2s ease, transform 0.1s ease, border-color 0.2s ease;
+}
+.wordle__key--wide { flex: 1.7 1 0; max-width: 4.6rem; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.wordle__key .icon { font-size: 1.3rem; }
+.wordle__key:hover { background: #3d1c1c; border-color: var(--crimson); }
+.wordle__key:active { transform: translateY(1px); }
+.wordle__key.is-correct { background: #b3122e; border-color: #ff3d5e; box-shadow: 0 0 10px rgba(220, 20, 60, 0.45); }
+.wordle__key.is-present { background: #c9960f; border-color: #f5c84b; color: #140a00; }
+.wordle__key.is-absent { background: #110c0c; border-color: #1f1818; color: #5f646c; }
+
+/* --- Résultat --- */
+.wordle__result {
+  margin-top: 1.75rem;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid var(--crimson);
+  border-radius: var(--radius);
+  background: rgba(220, 20, 60, 0.06);
+  box-shadow: 0 0 25px rgba(220, 20, 60, 0.2);
+}
+.wordle__result[hidden], .wordle__countdown[hidden] { display: none; }
+.wordle__result-title { font-family: var(--font-medieval); font-size: 1.5rem; font-weight: 700; color: var(--white); }
+.wordle__result-label {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.wordle__result-word {
+  font-family: var(--font-medieval);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--crimson-text);
+}
+.wordle__result-def { color: var(--text); font-style: italic; }
+.wordle__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 1.5rem 0 1rem;
+}
+.wordle__stats dd { font-family: var(--font-medieval); font-size: 1.6rem; font-weight: 700; color: var(--white); }
+.wordle__stats dt { order: 2; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.wordle__stats div { display: flex; flex-direction: column-reverse; }
+.wordle__countdown { color: var(--muted); }
+.wordle__countdown span { font-weight: 700; color: var(--white); font-variant-numeric: tabular-nums; }
+.wordle__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.25rem; }
+
+/* --- Règles --- */
+.wordle-rules {
+  max-width: 48rem;
+  margin: 3rem auto 0;
+  padding: 2rem;
+  background: var(--void);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--radius);
+}
+.wordle-rules h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-medieval);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+.wordle-rules h2 .icon { color: var(--crimson-text); }
+.wordle-rules h3 { font-family: var(--font-medieval); font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+.wordle-rules ul { margin: 0 0 1.5rem 1.25rem; display: grid; gap: 0.5rem; }
+.wordle-rules p { color: var(--muted); }
+.wordle-example { display: flex; gap: 0.3rem; margin: 1.25rem 0 0.4rem; }
+.wordle-example .wtile { width: 2.4rem; height: 2.4rem; font-size: 1.2rem; }
+
+/* --- Annonce sur l'accueil --- */
+.wordle-promo {
+  padding-block: 4rem;
+  border-top: 1px solid var(--forge-border);
+}
+.wordle-promo__card {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--forge-border);
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 18% 50%, rgba(220, 20, 60, 0.2), transparent 55%), var(--forge-dark);
+}
+@media (min-width: 768px) {
+  .wordle-promo__card { grid-template-columns: auto 1fr; gap: 3rem; padding: 2.5rem 3rem; }
+}
+.wordle-promo__tiles { display: flex; justify-content: center; gap: 0.4rem; }
+.wordle-promo__tiles .wtile {
+  width: clamp(2.6rem, 12vw, 3.75rem);
+  height: clamp(2.6rem, 12vw, 3.75rem);
+  font-size: clamp(1.4rem, 5.5vw, 2rem);
+  animation: wtile-float 3.6s ease-in-out infinite;
+}
+.wordle-promo__tiles .wtile:nth-child(2) { animation-delay: 0.2s; }
+.wordle-promo__tiles .wtile:nth-child(3) { animation-delay: 0.4s; }
+.wordle-promo__tiles .wtile:nth-child(4) { animation-delay: 0.6s; }
+.wordle-promo__tiles .wtile:nth-child(5) { animation-delay: 0.8s; }
+.wordle-promo__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--crimson);
+  border-radius: 999px;
+  background: rgba(220, 20, 60, 0.1);
+  color: var(--crimson-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.wordle-promo__title {
+  font-family: var(--font-medieval);
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.2rem);
+  margin-bottom: 0.75rem;
+}
+.wordle-promo__body p { color: var(--muted); margin-bottom: 1.5rem; max-width: 40rem; }
+.wordle-promo__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+/* =========================================================
    ANIMATION D'APPARITION (uniquement si JS actif)
    ========================================================= */
 
@@ -1274,6 +1554,7 @@ main:focus { outline: none; }
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   .embers { display: none; }
+  .wtile { animation: none !important; }
 }
 
 /* Écrans tactiles : pas d'effet de soulèvement collant */

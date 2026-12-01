@@ -8,6 +8,7 @@ use App\Security;
  * Gabarit principal du site Flexarion.
  * Variables attendues : $pageTitle, $pageDescription, $activeRoute, $cspNonce, $content.
  */
+$navRoute = $activeRoute === 'wordle' ? 'jeu' : $activeRoute;
 $navItems = [
     ['key' => 'accueil',  'href' => '/',         'label' => 'Accueil',   'class' => ''],
     ['key' => 'studio',   'href' => '/studio',   'label' => 'Le Studio', 'class' => ''],
@@ -35,7 +36,7 @@ ob_start();
           <?php foreach ($navItems as $item): ?>
             <?php
               $classes = trim('nav-link ' . $item['class']);
-              $current = ($activeRoute === $item['key']) ? ' aria-current="page"' : '';
+              $current = ($navRoute === $item['key']) ? ' aria-current="page"' : '';
             ?>
             <li><a class="<?= Security::e($classes) ?>" href="<?= $item['href'] ?>"<?= $current ?>><?= Security::e($item['label']) ?></a></li>
           <?php endforeach; ?>
@@ -53,7 +54,7 @@ ob_start();
         <?php foreach ($navItems as $item): ?>
           <?php
             $classAttr = $item['class'] !== '' ? ' class="' . Security::e($item['class']) . '"' : '';
-            $current = ($activeRoute === $item['key']) ? ' aria-current="page"' : '';
+            $current = ($navRoute === $item['key']) ? ' aria-current="page"' : '';
           ?>
           <li><a<?= $classAttr ?> href="<?= $item['href'] ?>"<?= $current ?>><?= Security::e($item['label']) ?></a></li>
         <?php endforeach; ?>
@@ -79,7 +80,7 @@ ob_start();
       <nav class="footer-nav" aria-label="Plan du site">
         <ul>
           <?php foreach ($navItems as $item): ?>
-            <?php $current = ($activeRoute === $item['key']) ? ' aria-current="page"' : ''; ?>
+            <?php $current = ($navRoute === $item['key']) ? ' aria-current="page"' : ''; ?>
             <li><a href="<?= $item['href'] ?>"<?= $current ?>><?= Security::e($item['label']) ?></a></li>
           <?php endforeach; ?>
         </ul>
@@ -112,7 +113,7 @@ if ($activeRoute === 'contact') {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= Security::e($pageTitle) ?></title>
   <meta name="description" content="<?= Security::e($pageDescription) ?>">
-  <meta name="keywords" content="Flexarion, RPG, Magie, RPG dark fantasy, jeu de magie, studio indépendant, Mystical Knight, souls-like">
+  <meta name="keywords" content="<?= Security::e($pageKeywords) ?>">
   <meta name="robots" content="<?= Security::e($robotsMeta) ?>">
   <meta name="google-site-verification" content="7XLqY0Jd9aXP0d6MUeKYHNRb3oMgO7QJDVEXa4S5FDY">
   <link rel="canonical" href="<?= Security::e($canonicalUrl) ?>">
@@ -165,6 +166,22 @@ if ($activeRoute === 'jeu') {
         'keywords' => 'Flexarion, RPG, Magie, RPG dark fantasy, jeu de magie, studio indépendant, Mystical Knight, souls-like',
         'inLanguage' => 'fr',
         'url' => $origin . '/jeu',
+    ];
+}
+if ($activeRoute === 'wordle') {
+    $schema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'VideoGame',
+        'name' => 'Wordle RPG — Flexarion',
+        'description' => 'Wordle français sur le thème du RPG et de la magie : devinez le mot du jour de 5 lettres en 6 essais.',
+        'author' => ['@type' => 'Organization', 'name' => 'Flexarion'],
+        'genre' => ['Wordle', 'Jeu de mots', 'RPG', 'Magie'],
+        'gamePlatform' => 'Navigateur web',
+        'applicationCategory' => 'Game',
+        'isAccessibleForFree' => true,
+        'inLanguage' => 'fr',
+        'keywords' => $pageKeywords,
+        'url' => $origin . '/wordle',
     ];
 }
 ?>
