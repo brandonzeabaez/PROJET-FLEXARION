@@ -7,7 +7,11 @@
           <p class="lead">Dans les entrailles de notre studio indépendant : suivez la création de Mystical Knight, notre jeu RPG dark fantasy.</p>
         </header>
 
+<?php
+$today = (new DateTimeImmutable('now', new DateTimeZone('Europe/Paris')))->format('Y-m-d');
+?>
         <div class="devlog-list">
+<?php if ($today >= '2026-12-28'): ?>
           <article class="devlog box-glow-red" aria-labelledby="devlog-10">
             <div class="devlog__media">
               <picture>
@@ -42,7 +46,9 @@
               </details>
             </div>
           </article>
+<?php endif; ?>
 
+<?php if ($today >= '2026-12-24'): ?>
           <article class="devlog devlog--blood box-glow-dark-red reveal" aria-labelledby="devlog-9">
             <div class="devlog__media">
               <img src="/assets/img/devlog-environment.svg" alt="Illustration stylisée d'un environnement dark fantasy ouvert aux extensions et créations communautaires" width="600" height="400" loading="lazy" decoding="async">
@@ -74,7 +80,9 @@
               </details>
             </div>
           </article>
+<?php endif; ?>
 
+<?php if ($today >= '2026-12-21'): ?>
           <article class="devlog box-glow-red reveal" aria-labelledby="devlog-8">
             <div class="devlog__media">
               <img src="/assets/img/trailer-cover.svg" alt="Visuel cinématique sombre de Mystical Knight illustrant l'ambiance sonore et musicale" width="1280" height="720" loading="lazy" decoding="async">
@@ -106,7 +114,9 @@
               </details>
             </div>
           </article>
+<?php endif; ?>
 
+<?php if ($today >= '2026-12-17'): ?>
           <article class="devlog devlog--blood box-glow-dark-red reveal" aria-labelledby="devlog-7">
             <div class="devlog__media">
               <img src="/assets/img/devlog-combat.svg" alt="Illustration d'un affrontement souls-like contre un monstre massif dans l'obscurité" width="600" height="400" loading="lazy" decoding="async">
@@ -138,7 +148,9 @@
               </details>
             </div>
           </article>
+<?php endif; ?>
 
+<?php if ($today >= '2026-12-14'): ?>
           <article class="devlog box-glow-red reveal" aria-labelledby="devlog-6">
             <div class="devlog__media">
               <img src="/assets/img/devlog-environment.svg" alt="Paysage brumeux éclairé par des lueurs pourpres et des ruines anciennes" width="600" height="400" loading="lazy" decoding="async">
@@ -170,7 +182,9 @@
               </details>
             </div>
           </article>
+<?php endif; ?>
 
+<?php if ($today >= '2026-12-10'): ?>
           <article class="devlog devlog--blood box-glow-dark-red reveal" aria-labelledby="devlog-5">
             <div class="devlog__media">
               <picture>
@@ -205,7 +219,9 @@
               </details>
             </div>
           </article>
+<?php endif; ?>
 
+<?php if ($today >= '2026-12-07'): ?>
           <article class="devlog box-glow-red reveal" aria-labelledby="devlog-4">
             <div class="devlog__media">
               <picture>
@@ -240,7 +256,9 @@
               </details>
             </div>
           </article>
+<?php endif; ?>
 
+<?php if ($today >= '2026-12-03'): ?>
           <article class="devlog devlog--blood box-glow-dark-red reveal" aria-labelledby="devlog-3">
             <div class="devlog__media">
               <img src="/assets/img/devlog-combat.svg" alt="Schéma stylisé d'un chevalier parant une attaque ennemie dans l'arène" width="600" height="400" loading="lazy" decoding="async">
@@ -272,6 +290,7 @@
               </details>
             </div>
           </article>
+<?php endif; ?>
 
           <article class="devlog box-glow-red reveal" aria-labelledby="devlog-2">
             <div class="devlog__media">
